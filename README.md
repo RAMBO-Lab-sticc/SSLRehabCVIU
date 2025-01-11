@@ -58,12 +58,32 @@ SSLRehabCVIU/
 └── README.md
 ```
 
+### Datasets
+
+#### Pretraining Dataset: NTU-60
+The NTU-60 dataset is used for pretraining the model. It contains 3D skeleton data for various human actions, which helps in learning robust 3D skeleton features.
+
+#### Finetuning Dataset: KIMORE
+The KIMORE dataset is used for finetuning the model. It includes data specifically related to rehabilitation exercises, allowing the model to adapt and perform well in assessing the quality of these exercises.
+
 #### data/
 - **kimore_deb/**: Contains data specific to the Kimore dataset.
 - **ntu/**: Contains data specific to the NTU dataset.
 - **preprocessing/**: Contains scripts or data related to preprocessing steps.
 
-#### src/
+We provide links to download the preprocessed datasets for NTU and KIMORE. Use the following links to download the datasets:
+
+- [Download NTU Preprocessed Dataset](https://partage.imt.fr/index.php/s/YRNT3kKrgbLXAJ4)
+- [Download KIMORE Preprocessed Dataset](https://partage.imt.fr/index.php/s/F4eXdPsSpatEFCA)
+
+After downloading, extract the datasets into the `data/` directory:
+
+```sh
+tar -xvzf ntu.tar.gz
+tar -xvzf kimore_deb.tar.gz
+```
+
+### Code in src/
 - **data/**: Contains scripts for handling datasets.
   - `kimore.py`: Script for handling the Kimore dataset.
   - `ntu.py`: Script for handling the NTU dataset.
@@ -79,7 +99,7 @@ SSLRehabCVIU/
   - `pretrain_ntu.py`: Script for pretraining on the NTU dataset.
   - `utils.py`: Contains utility functions used across the project.
 
-#### Configuration Files
+### Configuration Files
 - `environment.yaml`: Configuration file for setting up the project's environment, including dependencies.
 - `config_finetune_kimore.yaml`: Configuration file for fine-tuning on the Kimore dataset.
 - `config_pretrain_ntu.yaml`: Configuration file for pretraining on the NTU dataset.
@@ -97,14 +117,31 @@ Replace `<your_account>` with your actual account name.
 
 ### Running the Training and Finetuning Script
 
+#### Setting Up Weights & Biases
+
+Before running the training and finetuning script, ensure you have a Weights & Biases (W&B) account. Follow these steps to configure W&B:
+
+1. Create an account on [Weights & Biases](https://wandb.ai/site).
+2. Obtain your API key from your W&B account settings.
+3. Configure W&B with your API key by running the following command in your terminal:
+  ```sh
+  wandb login
+  ```
+4. Enter your API key when prompted.
+
+Once W&B is configured, you can proceed with running the training and finetuning script.
+
+#### Downloading the checkpoints
+
 We provide log files that contain the checkpoints of the pretrained and finetuned models. 
-You can find the logs zipped file in [Partage](link).
+You can find the logs zipped file in [Partage](https://partage.imt.fr/index.php/s/qtDwrijkNotbTiy).
 To extract it use the following command:
 
 ```sh
 tar -xvzf logs.tar.gz
 ```
 
+#### Running the pretrain and finetune script
 To run the training and finetuning process, use the provided shell script. Follow these steps:
 
 1. Open a terminal.
@@ -115,15 +152,6 @@ To run the training and finetuning process, use the provided shell script. Follo
   ```
 
 This script will initiate the training and finetuning processes as configured in the respective YAML files.
-
-
-### Datasets
-
-#### Pretraining Dataset: NTU-60
-The NTU-60 dataset is used for pretraining the model. It contains 3D skeleton data for various human actions, which helps in learning robust 3D skeleton features.
-
-#### Finetuning Dataset: KIMORE
-The KIMORE dataset is used for finetuning the model. It includes data specifically related to rehabilitation exercises, allowing the model to adapt and perform well in assessing the quality of these exercises.
 
 
 ## Results
@@ -138,5 +166,13 @@ The results of our experiments are shown in Weights & Biases (W&B).
 - [Finetuning Stage 0](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/uw4i3joo?nw=nwuserikramkourbane)
 - [Finetuning Stage 1](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/rj9j5ymg?nw=nwuserikramkourbane)
 - [Finetuning Stage 2](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/yszvwp4h?nw=nwuserikramkourbane)
+
+#### Evaluating the model on KIMORE
+
+To evaluate the model, use the script `src/evaluate_kimore.py` along with the configuration file `config_evaluate_kimore.yaml`. This script will load the pretrained model and run evaluations on the Kimore dataset to assess its performance. Ensure that the paths in the configuration file are correctly set to point to your data and model checkpoints. Execute the evaluation script by running the following command in your terminal:
+
+```sh
+python src/evaluate_kimore.py
+```
 
 ## Demo script (TODO)
