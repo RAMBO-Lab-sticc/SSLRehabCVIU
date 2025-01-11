@@ -1,0 +1,4 @@
+data/ntu/*
+data/kimore_deb/*
+logs/*
+**/__pycache__/

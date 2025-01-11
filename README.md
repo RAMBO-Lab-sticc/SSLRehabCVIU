@@ -1,0 +1,133 @@
+# SSL-Rehab: Assessment of Physical Rehabilitation Exercises Through Self-Supervised Learning of 3D Skeleton Representations
+
+## Abstract
+Rehabilitation aims to assist individuals in recovering or enhancing functions that have been lost or impaired due to injury, illness, or disease. The automatic assessment of physical rehabilitation exercises offers a valuable method for patient supervision, complementing or potentially substituting traditional clinical evaluations. However, acquiring large-scale annotated datasets presents challenges, prompting the need for self-supervised learning and transfer learning in the rehabilitation domain. Our proposed approach integrates these two strategies through Low-Rank Adaptation (LoRA) for both pretraining and fine-tuning. Specifically, we train a foundation model to learn robust 3D skeleton features that adapt to varying levels of masked motion complexity through a three-stage process. In the first stage, we apply a high masking ratio to a subset of joints, using a transformer-based architecture with a graph embedding layer to capture fundamental motion features. In the second stage, we reduce the masking ratio and expand the model’s capacity to learn more intricate motion patterns and interactions between joints. Finally, in the third stage, we further lower the masking ratio to enable the model to refine its understanding of detailed motion dynamics, optimizing its overall performance. During the second and third stages, LoRA layers are incorporated to extract unique features tailored to each masking level, ensuring efficient adaptation without significantly increasing the model size. Fine-tuning for downstream tasks shows that the model performs better when different masked motion levels are utilized. Through extensive experiments conducted on the publicly available KIMORE and UI-PRMD datasets, we demonstrate the effectiveness of our approach in accurately evaluating the execution quality of rehabilitation exercises, surpassing state-of-the-art performance across all metrics.
+
+[Paper link](https://www.sciencedirect.com/science/article/abs/pii/S1077314224003564)
+
+Authors: Ikram Kourbane∗, Panagiotis Papadakis and Mihai Andries
+
+## Instructions
+
+### Creating an Environment from the YAML File
+To create a conda environment from the provided YAML file, follow these steps:
+
+1. Open a terminal.
+2. Navigate to the directory containing the `environment.yaml` file.
+3. Change the path to your prefered location (`prefix` value in `environment.yaml`).
+4. Run the following command:
+    ```sh
+    conda env create -f environment.yaml
+    ```
+5. Activate the environment:
+    ```sh
+    conda activate <env_name>
+    ```
+   Replace `<env_name>` with the name specified in the YAML file.
+
+## Folder Structure
+
+The following is the folder structure of the project:
+
+```
+SSLRehabCVIU/
+├── data/
+│   ├── kimore_deb/
+│   ├── ntu/
+│   └── preprocessing/
+├── src/
+│   ├── data/
+│   │   ├── kimore.py
+│   │   ├── ntu.py
+│   │   └── tools.py
+│   ├── models/
+│   │   ├── functions.py
+│   │   └── layers.py
+│   │   └── model_finetune.py
+│   │   └── model_pretrain.py
+│   │   └── transformer_finetune_kimore.py
+│   │   └── transformer_pretrain.py
+│   └── finetune_kimre.py
+│   └── pretrain_ntu.py
+│   └── utils.py
+├── environment.yaml
+├── config_finetune_kimore.yaml
+├── config_pretrain_ntu.yaml
+├── train_and_finetune.sh
+├── environment.yaml
+└── README.md
+```
+
+#### data/
+- **kimore_deb/**: Contains data specific to the Kimore dataset.
+- **ntu/**: Contains data specific to the NTU dataset.
+- **preprocessing/**: Contains scripts or data related to preprocessing steps.
+
+#### src/
+- **data/**: Contains scripts for handling datasets.
+  - `kimore.py`: Script for handling the Kimore dataset.
+  - `ntu.py`: Script for handling the NTU dataset.
+  - `tools.py`: Contains utility functions for data processing.
+- **models/**: Contains scripts related to model definitions and functions.
+  - `functions.py`: Contains functions used by the models.
+  - `layers.py`: Defines custom layers used in the models.
+  - `model_finetune.py`: Script for fine-tuning the model.
+  - `model_pretrain.py`: Script for pretraining the model.
+  - `transformer_finetune_kimore.py`: Script for fine-tuning a transformer model on the Kimore dataset.
+  - `transformer_pretrain.py`: Script for pretraining a transformer model.
+  - `finetune_kimore.py`: Script for fine-tuning on the Kimore dataset.
+  - `pretrain_ntu.py`: Script for pretraining on the NTU dataset.
+  - `utils.py`: Contains utility functions used across the project.
+
+#### Configuration Files
+- `environment.yaml`: Configuration file for setting up the project's environment, including dependencies.
+- `config_finetune_kimore.yaml`: Configuration file for fine-tuning on the Kimore dataset.
+- `config_pretrain_ntu.yaml`: Configuration file for pretraining on the NTU dataset.
+
+We have added comments in the pretraining and finetuning configuration files as well as in the Python scripts to improve readability and understanding of the code. These comments provide explanations for the parameters and functions used, making it easier to follow the workflow and modify the code if necessary.
+
+Example: when you start fine-tuning for stage 0, you should carefully specify the stage name and the checkpoint of the stage 0 pretrained weights path.
+
+If you encounter any absolute paths in the code or configuration files that point to the `i22kourb` account, make sure to replace them with the path to your own account. This ensures that the scripts and configurations will work correctly in your environment.
+
+Example:
+If you find a path like `/home/i22kourb/code/SSLRehabCVIU/`, change it to `/home/<your_account>/code/SSLRehabCVIU/`.
+
+Replace `<your_account>` with your actual account name.
+
+### Running the Training and Finetuning Script
+
+To run the training and finetuning process, use the provided shell script. Follow these steps:
+
+1. Open a terminal.
+2. Navigate to the project directory.
+3. Execute the script by running:
+  ```sh
+  bash train_and_finetune.sh
+  ```
+
+This script will initiate the training and finetuning processes as configured in the respective YAML files.
+
+
+### Datasets
+
+#### Pretraining Dataset: NTU-60
+The NTU-60 dataset is used for pretraining the model. It contains 3D skeleton data for various human actions, which helps in learning robust 3D skeleton features.
+
+#### Finetuning Dataset: KIMORE
+The KIMORE dataset is used for finetuning the model. It includes data specifically related to rehabilitation exercises, allowing the model to adapt and perform well in assessing the quality of these exercises.
+
+
+## Results
+
+### Pretraining
+- [Pretraining Stage 0](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrain_ntu/runs/gqw2ait3?nw=nwuserikramkourbane)
+- [Pretraining Stage 1](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrainV2_ntu/runs/nekhsrf0?nw=nwuserikramkourbane)
+- [Pretraining Stage 2](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrainV2_ntu/runs/7y75b5uz?nw=nwuserikramkourbane)
+
+### Finetuning
+- [Finetuning Stage 0](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/uw4i3joo?nw=nwuserikramkourbane)
+- [Finetuning Stage 1](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/rj9j5ymg?nw=nwuserikramkourbane)
+- [Finetuning Stage 2](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/yszvwp4h?nw=nwuserikramkourbane)
+
+## Demo script (TODO)

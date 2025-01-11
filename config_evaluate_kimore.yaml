@@ -1,0 +1,52 @@
+# @package _global_
+task_name: "evaluate"
+ckpt_path: /home/i22kourb/code/SSLRehabCVIU/logs/finetuneV2_kimore/stage2/checkpoints/epoch_00099.ckpt
+root_dir: /home/i22kourb/code/SSLRehabCVIU/
+
+paths:
+  data_dir: ${root_dir}/data/
+  log_dir: ${root_dir}/logs/
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
+
+logger:
+  project: finetuneV2_kimore
+  name: stage2
+  save_dir: ${paths.log_dir}/wandb/
+  
+hydra:
+  defaults:
+    - override hydra_logging: colorlog
+    - override job_logging: colorlog
+  run:
+    dir: ${paths.log_dir}/${logger.project}/${logger.name}/
+
+model:
+  lora_stage: 'stage2'
+  lora_rank: 8
+
+data:
+  dataloader:
+    classes:
+      0: 'Exercise1'
+      1: 'Exercise2'
+      2: 'Exercise3'
+      3: 'Exercise4'
+      4: 'Exercise5'
+    test:
+      batch_size: 8
+      num_workers: 10
+      pin_memory: True
+
+  dataset:
+    name: KIMORE
+    test:
+      data_path: ${paths.data_dir}/kimore_deb
+      split: test
+      window_size: 120
+      random_rot: False
+      speed_up_down:
+        - 1.0
+      p_interval:
+        - 1
+      use_mmap: False

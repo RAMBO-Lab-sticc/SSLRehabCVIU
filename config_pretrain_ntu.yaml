@@ -1,0 +1,119 @@
+# Configuration file for pretraining on NTU dataset using SSLRehabCVIU framework
+# 
+# task_name: Name of the task being performed.
+# ckpt_path: Path to the checkpoint file, if any.
+# root_dir: Root directory for the project.
+#
+# paths:
+#   data_dir: Directory where the data is stored.
+#   log_dir: Directory where logs are stored.
+#   output_dir: Directory for output files, dynamically set by Hydra.
+#   work_dir: Working directory, dynamically set by Hydra.
+#
+# logger:
+#   project: Name of the logging project.
+#   name: Name of the logging stage.
+#   save_dir: Directory where logs are saved.
+#
+# hydra:
+#   defaults: Default configurations for Hydra logging.
+#   run:
+#     dir: Directory for Hydra run logs.
+#
+# trainer:
+#   default_root_dir: Default root directory for the trainer.
+#   min_epochs: Minimum number of epochs for training.
+#   max_epochs: Maximum number of epochs for training.
+#   accelerator: Type of accelerator to use (e.g., gpu).
+#   devices: Number of devices to use.
+#   precision: Precision level for training (e.g., '16-mixed').
+#   check_val_every_n_epoch: Frequency of validation checks.
+#   log_every_n_steps: Frequency of logging steps.
+#   strategy: Strategy for distributed training.
+#   accumulate_grad_batches: Number of batches to accumulate gradients.
+#
+# model:
+#   mask_ratio: Ratio of masking for the model.
+#   lora_stage: Stage of LoRA (Low-Rank Adaptation).
+#   lora_rank: Rank for LoRA.
+#   max_epochs: Maximum number of epochs, inherited from trainer.
+#   ckpt_path: Path to the checkpoint file, inherited from ckpt_path.
+#
+# data:
+#   dataloader:
+#     train:
+#       batch_size: Batch size for training.
+#       num_workers: Number of workers for data loading.
+#       pin_memory: Whether to pin memory.
+#   dataset:
+#     name: Name of the dataset.
+#     train:
+#       data_path: Path to the training data file.
+#       split: Data split to use for training.
+#       window_size: Size of the data window.
+#       random_rot: Whether to apply random rotation.
+#       speed_up_down: List of speed up/down factors.
+#       p_interval: Interval for probability.
+#       use_mmap: Whether to use memory-mapped files.
+# @package _global_
+task_name: "pretrain"
+ckpt_path: none
+root_dir: /home/i22kourb/code/SSLRehabCVIU/
+
+paths:
+  data_dir: ${root_dir}/data/
+  log_dir: ${root_dir}/logs/
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
+
+logger:
+  project: pretrainV2_ntu
+  name: stage0
+  save_dir: ${paths.log_dir}/wandb/
+
+hydra:
+  defaults:
+    - override hydra_logging: colorlog
+    - override job_logging: colorlog
+  run:
+    dir: ${paths.log_dir}/${logger.project}/${logger.name}/
+
+trainer:
+  default_root_dir: ${paths.output_dir}
+  min_epochs: 1
+  max_epochs: 400
+  accelerator: gpu
+  devices: 4
+  precision: '16-mixed'
+  check_val_every_n_epoch: 1
+  log_every_n_steps: 250
+  strategy: auto # auto or ddp_find_unused_parameters_true
+  accumulate_grad_batches: 10
+
+model:
+  mask_ratio: 0.90
+  lora_stage: 'stage0'
+  lora_rank: 8
+  max_epochs: ${trainer.max_epochs}
+  ckpt_path: ${ckpt_path}
+
+data:
+  dataloader:
+    train:
+      batch_size: 32
+      num_workers: 10
+      pin_memory: True
+  dataset:
+    name: NTU60XSUB
+    train:
+      data_path: ${paths.data_dir}/ntu/NTU60_XSub.npz
+      split: all
+      window_size: 120
+      random_rot: True
+      speed_up_down:
+        - 0.5
+        - 5.0
+      p_interval:
+        - 0.5
+        - 1
+      use_mmap: True

@@ -1,0 +1,178 @@
+# Configuration file for fine-tuning a model on the KIMORE dataset using Hydra and PyTorch Lightning.
+# 
+# task_name: Name of the task being performed.
+# ckpt_path: Path to the checkpoint file, if any.
+# root_dir: Root directory for the project.
+# 
+# paths:
+#   data_dir: Directory where the data is stored.
+#   log_dir: Directory where logs will be saved.
+#   output_dir: Directory for output files, dynamically set by Hydra.
+#   work_dir: Working directory, dynamically set by Hydra.
+# 
+# logger:
+#   project: Name of the project for logging.
+#   name: Name of the logging stage.
+#   save_dir: Directory where logs will be saved, using Weights and Biases.
+# 
+# hydra:
+#   defaults: Default configurations for Hydra logging.
+#   run:
+#     dir: Directory for Hydra run logs.
+# 
+# trainer:
+#   default_root_dir: Default directory for saving checkpoints and logs.
+#   min_epochs: Minimum number of epochs to train.
+#   max_epochs: Maximum number of epochs to train.
+#   accelerator: Type of accelerator to use (e.g., GPU).
+#   devices: List of devices to use for training.
+#   precision: Precision for training (e.g., '16-mixed' for mixed precision).
+#   check_val_every_n_epoch: Frequency of validation checks.
+#   log_every_n_steps: Frequency of logging steps.
+#   strategy: Strategy for distributed training.
+# 
+# model:
+#   lora_stage: Stage of the LoRA model.
+#   lora_rank: Rank for the LoRA model.
+#   max_epochs: Maximum number of epochs to train, inherited from trainer.
+#   ckpt_path: Path to the checkpoint file, inherited from the global ckpt_path.
+#   default_root_dir: Default directory for saving checkpoints and logs, inherited from trainer.
+# 
+# data:
+#   dataloader:
+#     classes: Mapping of class indices to class names.
+#     train: Configuration for the training dataloader.
+#       batch_size: Batch size for training.
+#       num_workers: Number of worker threads for data loading.
+#       pin_memory: Whether to pin memory for faster data transfer to GPU.
+#     validation: Configuration for the validation dataloader.
+#       batch_size: Batch size for validation.
+#       num_workers: Number of worker threads for data loading.
+#       pin_memory: Whether to pin memory for faster data transfer to GPU.
+#     test: Configuration for the test dataloader.
+#       batch_size: Batch size for testing.
+#       num_workers: Number of worker threads for data loading.
+#       pin_memory: Whether to pin memory for faster data transfer to GPU.
+# 
+#   dataset:
+#     name: Name of the dataset.
+#     train: Configuration for the training dataset.
+#       data_path: Path to the training data.
+#       split: Data split to use for training.
+#       window_size: Size of the data window.
+#       random_rot: Whether to apply random rotation.
+#       speed_up_down: Speed augmentation factors.
+#       p_interval: Probability interval for augmentation.
+#       use_mmap: Whether to use memory-mapped files.
+#     validation: Configuration for the validation dataset.
+#       data_path: Path to the validation data.
+#       split: Data split to use for validation.
+#       window_size: Size of the data window.
+#       random_rot: Whether to apply random rotation.
+#       speed_up_down: Speed augmentation factors.
+#       p_interval: Probability interval for augmentation.
+#       use_mmap: Whether to use memory-mapped files.
+#     test: Configuration for the test dataset.
+#       data_path: Path to the test data.
+#       split: Data split to use for testing.
+#       window_size: Size of the data window.
+#       random_rot: Whether to apply random rotation.
+#       speed_up_down: Speed augmentation factors.
+#       p_interval: Probability interval for augmentation.
+#       use_mmap: Whether to use memory-mapped files.
+# @package _global_
+task_name: "finetune"
+ckpt_path: none
+root_dir: /home/i22kourb/code/SSLRehabCVIU/
+
+paths:
+  data_dir: ${root_dir}/data/
+  log_dir: ${root_dir}/logs/
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
+
+logger:
+  project: finetuneV2_kimore
+  name: stage0
+  save_dir: ${paths.log_dir}/wandb/
+
+hydra:
+  defaults:
+    - override hydra_logging: colorlog
+    - override job_logging: colorlog
+  run:
+    dir: ${paths.log_dir}/${logger.project}/${logger.name}/
+
+trainer:
+  default_root_dir: ${paths.output_dir}
+  min_epochs: 1
+  max_epochs: 100
+  accelerator: gpu
+  devices: [0]
+  precision: '16-mixed'
+  check_val_every_n_epoch: 1
+  log_every_n_steps: 5
+  strategy: auto # auto or ddp_find_unused_parameters_true
+
+model:
+  lora_stage: 'stage2'
+  lora_rank: 8
+  max_epochs: ${trainer.max_epochs}
+  ckpt_path: ${ckpt_path}
+  default_root_dir: ${trainer.default_root_dir}
+
+data:
+  dataloader:
+    classes:
+      0: 'Exercise1'
+      1: 'Exercise2'
+      2: 'Exercise3'
+      3: 'Exercise4'
+      4: 'Exercise5'
+    train:
+      batch_size: 8
+      num_workers: 10
+      pin_memory: True
+    validation:
+      batch_size: 8
+      num_workers: 10
+      pin_memory: True
+    test:
+      batch_size: 8
+      num_workers: 10
+      pin_memory: True
+
+  dataset:
+    name: KIMORE
+    train:
+      data_path: ${paths.data_dir}/kimore_deb
+      split: train
+      window_size: 120
+      random_rot: False
+      speed_up_down:
+        - 0.25
+        - 3.0
+      p_interval:
+        - 0.5
+        - 1.0
+      use_mmap: False
+    validation:
+      data_path: ${paths.data_dir}/kimore_deb
+      split: test
+      window_size: 120
+      random_rot: False
+      speed_up_down:
+        - 1.0
+      p_interval:
+        - 1
+      use_mmap: False
+    test:
+      data_path: ${paths.data_dir}/kimore_deb
+      split: test
+      window_size: 120
+      random_rot: False
+      speed_up_down:
+        - 1.0
+      p_interval:
+        - 1
+      use_mmap: False
