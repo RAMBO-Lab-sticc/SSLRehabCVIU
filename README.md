@@ -97,6 +97,14 @@ Replace `<your_account>` with your actual account name.
 
 ### Running the Training and Finetuning Script
 
+We provide log files that contain the checkpoints of the pretrained and finetuned models. 
+You can find the logs zipped file in [Partage](link).
+To extract it use the following command:
+
+```sh
+tar -xvzf logs.tar.gz
+```
+
 To run the training and finetuning process, use the provided shell script. Follow these steps:
 
 1. Open a terminal.
@@ -119,6 +127,7 @@ The KIMORE dataset is used for finetuning the model. It includes data specifical
 
 
 ## Results
+The results of our experiments are shown in Weights & Biases (W&B).
 
 ### Pretraining
 - [Pretraining Stage 0](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrain_ntu/runs/gqw2ait3?nw=nwuserikramkourbane)
