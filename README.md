@@ -228,7 +228,7 @@ The demo script provided in this repository is based on Gradio and is designed t
 
 2. **Capture Kinect Frames:**
 
-  We have another repository [here](https://gitlab.imt-atlantique.fr/i22kourb/kinectv2python) to capture data using Kinect.
+  We have another repository [here](https://gitlab.imt-atlantique.fr/i22kourb/kinectv2python) to capture data using Kinect. Specifically, we use the script: [lecture_3_save.py](https://gitlab.imt-atlantique.fr/i22kourb/kinectv2python/-/blob/main/lecture_3_save.py) to capture and save the data.
 
 3. **Copy the Absolute Path to the NPY Files:**
 
