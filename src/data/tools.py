@@ -378,6 +378,18 @@ def preprocessing(data_numpy, p_interval, window, random_rot, speed_up_down=[1.0
     return data
 
 
+def inference_preprocessing(data, window):
+    C, V, T = data.shape
+    data = torch.tensor(data, dtype=torch.float)
+    data = data.contiguous().view(C * V, T)  # Ensure contiguous memory
+    data = data[None, None, :, :]  # Add batch and channel dimensions
+    data = F.interpolate(data, size=(C * V, window), mode="bilinear", align_corners=False).squeeze()
+    data = data.view(C, V, window)  # Reshape to (C, V, window)
+    data -= data[:, 0:1, 0:1]
+    data = data.numpy().transpose(0, 2, 1)[:, :, :, np.newaxis]
+    return torch.tensor(data, dtype=torch.float).unsqueeze(0)
+
+
 def draw_bone_3d(ax, color, joint0, joint1):
     """
     Draws a 3D bone between two joints on a given matplotlib 3D axis.
@@ -443,6 +455,57 @@ def draw_3d(ax, NAMES, joints, color='Blue'):
     draw_bone_3d(ax, color, joints[NAMES['HipLeft']], joints[NAMES['KneeLeft']])
     draw_bone_3d(ax, color, joints[NAMES['KneeLeft']], joints[NAMES['AnkleLeft']])
     
+   
+def draw_body_bone_cv2(image, color, joint0, joint1, thickness = 8):
+    joints2d_0_x, joints2d_0_y = joint0['2d_position']
+    joints2d_1_x, joints2d_1_y = joint1['2d_position']
+    try:
+        start = (int(joints2d_0_x), int(joints2d_0_y))
+        end = (int(joints2d_1_x), int(joints2d_1_y))
+        return cv2.line(image, start, end, color, thickness)
+    except:
+        return image
+   
+def draw_body_cv2(image, joints, color=(255, 0, 0)):
+    # Torso
+    image = draw_body_bone_cv2(image, color, joints['Head'], joints['Neck'])
+    image = draw_body_bone_cv2(image, color, joints['Neck'], joints['SpineShoulder'])
+    image = draw_body_bone_cv2(image, color, joints['SpineShoulder'], joints['SpineMid'])
+    image = draw_body_bone_cv2(image, color, joints['SpineMid'], joints['SpineBase'])
+    image = draw_body_bone_cv2(image, color, joints['SpineShoulder'], joints['ShoulderRight'])
+    image = draw_body_bone_cv2(image, color, joints['SpineShoulder'], joints['ShoulderLeft'])
+    image = draw_body_bone_cv2(image, color, joints['SpineBase'], joints['HipRight'])
+    image = draw_body_bone_cv2(image, color, joints['SpineBase'], joints['HipLeft'])
+
+    # Right Arm    
+    image = draw_body_bone_cv2(image, color, joints['ShoulderRight'], joints['ElbowRight'])
+    image = draw_body_bone_cv2(image, color, joints['ElbowRight'], joints['WristRight'])
+    if len(joints) == 25:
+        image = draw_body_bone_cv2(image, color, joints['WristRight'], joints['HandRight'])
+        image = draw_body_bone_cv2(image, color, joints['HandRight'], joints['HandTipRight'])
+        image = draw_body_bone_cv2(image, color, joints['WristRight'], joints['ThumbRight'])
+
+    # Left Arm
+    image = draw_body_bone_cv2(image, color, joints['ShoulderLeft'], joints['ElbowLeft'])
+    image = draw_body_bone_cv2(image, color, joints['ElbowLeft'], joints['WristLeft'])
+    if len(joints) == 25:
+        image = draw_body_bone_cv2(image, color, joints['WristLeft'], joints['HandLeft'])
+        image = draw_body_bone_cv2(image, color, joints['HandLeft'], joints['HandTipLeft'])
+        image = draw_body_bone_cv2(image, color, joints['WristLeft'], joints['ThumbLeft'])
+
+    # Right Leg
+    image = draw_body_bone_cv2(image, color, joints['HipRight'], joints['KneeRight'])
+    image = draw_body_bone_cv2(image, color, joints['KneeRight'], joints['AnkleRight'])
+    if len(joints) == 25:
+        image = draw_body_bone_cv2(image, color, joints['AnkleRight'], joints['FootRight'])
+
+    # Left Leg
+    image = draw_body_bone_cv2(image, color, joints['HipLeft'], joints['KneeLeft'])
+    image = draw_body_bone_cv2(image, color, joints['KneeLeft'], joints['AnkleLeft'])
+    if len(joints) == 25:
+        image = draw_body_bone_cv2(image, color, joints['AnkleLeft'], joints['FootLeft'])
+    return image
+
 
 def interpolate_sequence(data, target_length):
     """

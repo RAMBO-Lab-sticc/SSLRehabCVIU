@@ -34,7 +34,7 @@ data:
       3: 'Exercise4'
       4: 'Exercise5'
     test:
-      batch_size: 8
+      batch_size: 1
       num_workers: 10
       pin_memory: True
 

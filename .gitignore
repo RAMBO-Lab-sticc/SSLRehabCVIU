@@ -3,3 +3,4 @@ data/kimore_deb/*
 logs/*
 **/__pycache__/
 *.tar.gz
+examples_demo/*

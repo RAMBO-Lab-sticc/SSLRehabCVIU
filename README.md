@@ -84,7 +84,7 @@ SSLRehabCVIU/
 │   │   └── model_pretrain.py
 │   │   └── transformer_finetune_kimore.py
 │   │   └── transformer_pretrain.py
-│   └── finetune_kimre.py
+│   └── finetune_kimore.py
 │   └── pretrain_ntu.py
 │   └── utils.py
 ├── environment.yaml
@@ -106,7 +106,6 @@ The KIMORE dataset is used for finetuning the model. It includes data specifical
 #### data/
 - **kimore_deb/**: Contains data specific to the Kimore dataset.
 - **ntu/**: Contains data specific to the NTU dataset.
-- **preprocessing/**: Contains scripts or data related to preprocessing steps.
 
 We provide links to download the preprocessed datasets for NTU and KIMORE. Use the following links to download the datasets:
 
@@ -120,7 +119,7 @@ tar -xvzf ntu.tar.gz
 tar -xvzf kimore_deb.tar.gz
 ```
 
-### Code in src/
+#### src/
 - **data/**: Contains scripts for handling datasets.
   - `kimore.py`: Script for handling the Kimore dataset.
   - `ntu.py`: Script for handling the NTU dataset.
@@ -160,7 +159,7 @@ Before running the training and finetuning script, ensure you have a Weights & B
 
 1. Create an account on [Weights & Biases](https://wandb.ai/site).
 2. Obtain your API key from your W&B account settings.
-3. Configure W&B with your API key by running the following command in your terminal:
+3. Configure W&B with your API key (it should be in [Weights & Biases Authorization](https://wandb.ai/authorize)) by running the following command in your terminal:
   ```sh
   wandb login
   ```
@@ -169,6 +168,7 @@ Before running the training and finetuning script, ensure you have a Weights & B
 Once W&B is configured, you can proceed with running the training and finetuning script.
 
 #### Downloading the checkpoints
+Important note: this section is just if you want to evaluate directly. Running the next commands (training) it will overwrite the logs.
 
 We provide log files that contain the checkpoints of the pretrained and finetuned models. 
 You can find the logs zipped file in [Partage](https://partage.imt.fr/index.php/s/qtDwrijkNotbTiy).

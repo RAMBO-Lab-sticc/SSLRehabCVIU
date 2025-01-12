@@ -1,52 +1,76 @@
 # @package _global_
+
+# Task name for the current configuration
 task_name: "demo"
+
+# Path to the checkpoint file
 ckpt_path: /home/i22kourb/code/SSLRehabCVIU/logs/finetuneV2_kimore/stage2/checkpoints/epoch_00099.ckpt
+
+# Root directory for the project
 root_dir: /home/i22kourb/code/SSLRehabCVIU/
 
+# Paths configuration
 paths:
+  # Directory where data is stored
   data_dir: ${root_dir}/data/
+  # Directory where logs are stored
   log_dir: ${root_dir}/logs/
+  # Directory for output files, dynamically set by Hydra
   output_dir: ${hydra:runtime.output_dir}
+  # Working directory, dynamically set by Hydra
   work_dir: ${hydra:runtime.cwd}
 
+# Logger configuration
 logger:
+  # Project name for logging
   project: finetuneV2_kimore
+  # Logger name
   name: stage2
+  # Directory where logs will be saved
   save_dir: ${paths.log_dir}/wandb/
   
+# Hydra configuration
 hydra:
   defaults:
+    # Override default Hydra logging with colorlog
     - override hydra_logging: colorlog
+    # Override default job logging with colorlog
     - override job_logging: colorlog
   run:
+    # Directory where Hydra will run the job
     dir: ${paths.log_dir}/${logger.project}/${logger.name}/
 
+# Model configuration
 model:
+  # Stage of the LoRA model
   lora_stage: 'stage2'
+  # Rank of the LoRA model
   lora_rank: 8
 
+# Data configuration
 data:
+  # Dataloader configuration
   dataloader:
+    # Classes for the dataloader
     classes:
       0: 'Exercise1'
       1: 'Exercise2'
       2: 'Exercise3'
       3: 'Exercise4'
       4: 'Exercise5'
-    test:
-      batch_size: 8
-      num_workers: 10
-      pin_memory: True
 
   dataset:
     name: KIMORE
     test:
-      data_path: ${paths.data_dir}/kimore_deb
-      split: test
       window_size: 120
-      random_rot: False
-      speed_up_down:
-        - 1.0
-      p_interval:
-        - 1
-      use_mmap: False
+    
+  # Gradio configuration
+  gradio:
+    # Open Gradio interface in browser
+    inbrowser: True
+    # Share the Gradio interface publicly
+    share: False
+    # Server name for Gradio
+    server_name: 127.0.0.1
+    # Server port for Gradio
+    server_port: 8080
