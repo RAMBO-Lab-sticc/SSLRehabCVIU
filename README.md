@@ -212,4 +212,24 @@ To evaluate the model, use the script `src/evaluate_kimore.py` along with the co
 python src/evaluate_kimore.py
 ```
 
-## Demo script (TODO)
+## Demo Script
+
+The demo script provided in this repository is based on Gradio and is designed to evaluate rehabilitation exercises. Follow the steps below to use the demo script:
+
+1. **Run the Demo Script:**
+
+  To launch the demo script, execute the following command:
+
+  ```sh
+  python src/demo.py
+  ```
+
+  This will start a Gradio interface in your browser, allowing you to interact with the demo.
+
+2. **Capture Kinect Frames:**
+
+  We have another repository [here](https://gitlab.imt-atlantique.fr/i22kourb/kinectv2python) to capture data using Kinect.
+
+3. **Copy the Absolute Path to the NPY Files:**
+
+  In the Gradio interface, you will need to provide the absolute path to the NPY files containing the 3D skeleton data. Copy the path to your NPY files and paste it into the appropriate field in the Gradio interface.
