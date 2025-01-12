@@ -238,6 +238,7 @@ def random_rot_y(data_torch):
     data_torch = data_torch.view(T, C, V).permute(1, 2, 0).contiguous()  # Restore to (3, 25, 120)
     return data_torch
 
+
 def scaler_on_sequence(sequence, is_mixmax=True):
     """
     Scales the input sequence either using Min-Max scaling or Z-score normalization.
@@ -516,4 +517,3 @@ def save_sequence_images(path_save_sequence_images, sequence_interpolated, NAMES
         ax_3d.set_zlim([min_z, max_z])
         plt.savefig(os.path.join(path_save_sequence_images, '{:0>6d}.png'.format(i)))
         ax_3d.cla()
-        

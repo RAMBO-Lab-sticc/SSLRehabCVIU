@@ -4,10 +4,48 @@
 Rehabilitation aims to assist individuals in recovering or enhancing functions that have been lost or impaired due to injury, illness, or disease. The automatic assessment of physical rehabilitation exercises offers a valuable method for patient supervision, complementing or potentially substituting traditional clinical evaluations. However, acquiring large-scale annotated datasets presents challenges, prompting the need for self-supervised learning and transfer learning in the rehabilitation domain. Our proposed approach integrates these two strategies through Low-Rank Adaptation (LoRA) for both pretraining and fine-tuning. Specifically, we train a foundation model to learn robust 3D skeleton features that adapt to varying levels of masked motion complexity through a three-stage process. In the first stage, we apply a high masking ratio to a subset of joints, using a transformer-based architecture with a graph embedding layer to capture fundamental motion features. In the second stage, we reduce the masking ratio and expand the model’s capacity to learn more intricate motion patterns and interactions between joints. Finally, in the third stage, we further lower the masking ratio to enable the model to refine its understanding of detailed motion dynamics, optimizing its overall performance. During the second and third stages, LoRA layers are incorporated to extract unique features tailored to each masking level, ensuring efficient adaptation without significantly increasing the model size. Fine-tuning for downstream tasks shows that the model performs better when different masked motion levels are utilized. Through extensive experiments conducted on the publicly available KIMORE and UI-PRMD datasets, we demonstrate the effectiveness of our approach in accurately evaluating the execution quality of rehabilitation exercises, surpassing state-of-the-art performance across all metrics.
 
 [Paper link](https://www.sciencedirect.com/science/article/abs/pii/S1077314224003564)
+Authors: [Ikram Kourbane](https://www.linkedin.com/in/ikram-kourbane/)*, [Panagiotis Papadakis](url) and [Mihai Andries](url)
 
-Authors: Ikram Kourbane∗, Panagiotis Papadakis and Mihai Andries
+## Cloning the Repository
+
+To clone the repository, use the following command:
+
+```sh
+git clone https://gitlab.imt-atlantique.fr/i22kourb/SSLRehabCVIU
+```
+
+This will create a local copy of the repository on your machine. Navigate to the project directory after cloning:
+
+```sh
+cd SSLRehabCVIU
+```
 
 ## Instructions
+
+### Installing Anaconda
+
+To install Anaconda, follow these steps:
+
+1. **Download the Anaconda Installer:**
+  - Go to the [Anaconda Distribution](https://www.anaconda.com/products/distribution) page.
+  - Download the installer for your operating system (Windows, macOS, or Linux).
+
+2. **Run the Installer:**
+    - Open a terminal and navigate to the directory where the installer was downloaded.
+    - Run the following command (replace `Anaconda3-2023.07-Linux-x86_64.sh` with the name of the downloaded file):
+     ```sh
+     bash Anaconda3-2023.07-Linux-x86_64.sh
+     ```
+    - Follow the prompts to complete the installation.
+
+3. **Verify the Installation:**
+  - Open a new terminal or command prompt.
+  - Run the following command to verify that Anaconda is installed correctly:
+    ```sh
+    conda --version
+    ```
+
+You should see the version of Anaconda displayed, indicating that the installation was successful.
 
 ### Creating an Environment from the YAML File
 To create a conda environment from the provided YAML file, follow these steps:
@@ -21,9 +59,8 @@ To create a conda environment from the provided YAML file, follow these steps:
     ```
 5. Activate the environment:
     ```sh
-    conda activate <env_name>
+    conda activate SSLRehab
     ```
-   Replace `<env_name>` with the name specified in the YAML file.
 
 ## Folder Structure
 
