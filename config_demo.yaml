@@ -64,13 +64,13 @@ data:
     test:
       window_size: 120
     
-  # Gradio configuration
-  gradio:
-    # Open Gradio interface in browser
-    inbrowser: True
-    # Share the Gradio interface publicly
-    share: False
-    # Server name for Gradio
-    server_name: 127.0.0.1
-    # Server port for Gradio
-    server_port: 8080
+# Gradio configuration
+gradio:
+  # Open Gradio interface in browser
+  inbrowser: True
+  # Share the Gradio interface publicly
+  share: False
+  # Server name for Gradio
+  server_name: 127.0.0.1
+  # Server port for Gradio
+  server_port: 8080
