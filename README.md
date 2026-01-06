@@ -6,6 +6,23 @@ Rehabilitation aims to assist individuals in recovering or enhancing functions t
 [Paper link](https://www.sciencedirect.com/science/article/abs/pii/S1077314224003564)
 Authors: [Ikram Kourbane](https://www.linkedin.com/in/ikram-kourbane/)*, [Panagiotis Papadakis](url) and [Mihai Andries](url)
 
+## Article citation
+The provided code is based on the method described in the following article :
+
+```latex
+@article{KOURBANE2025104275,
+title = {SSL-Rehab: Assessment of physical rehabilitation exercises through self-supervised learning of 3D skeleton representations},
+journal = {Computer Vision and Image Understanding},
+volume = {251},
+pages = {104275},
+year = {2025},
+issn = {1077-3142},
+doi = {https://doi.org/10.1016/j.cviu.2024.104275},
+url = {https://www.sciencedirect.com/science/article/pii/S1077314224003564},
+author = {Ikram Kourbane and Panagiotis Papadakis and Mihai Andries},
+}
+  ```
+
 ## Cloning the Repository
 
 To clone the repository, use the following command:
