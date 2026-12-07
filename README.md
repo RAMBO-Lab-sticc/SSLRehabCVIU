@@ -124,15 +124,13 @@ The KIMORE dataset is used for finetuning the model. It includes data specifical
 - **kimore_deb/**: Contains data specific to the Kimore dataset.
 - **ntu/**: Contains data specific to the NTU dataset.
 
-We provide links to download the preprocessed datasets for NTU and KIMORE. Use the following links to download the datasets:
+We provide links to download the preprocessed datasets for KIMORE (for NTU please request the dataset from the official providers and run the preprocessing code):
 
-- [Download NTU Preprocessed Dataset](https://partage.imt.fr/index.php/s/YRNT3kKrgbLXAJ4)
-- [Download KIMORE Preprocessed Dataset](https://partage.imt.fr/index.php/s/F4eXdPsSpatEFCA)
+- [Download](https://partage.imt.fr/index.php/s/49GmA82ACT8eH5e?path=%2Fdata_and_checkpoints)
 
 After downloading, extract the datasets into the `data/` directory:
 
 ```sh
-tar -xvzf ntu.tar.gz
 tar -xvzf kimore_deb.tar.gz
 ```
 
@@ -188,7 +186,7 @@ Once W&B is configured, you can proceed with running the training and finetuning
 Important note: this section is just if you want to evaluate directly. Running the next commands (training) it will overwrite the logs.
 
 We provide log files that contain the checkpoints of the pretrained and finetuned models. 
-You can find the logs zipped file in [Partage](https://partage.imt.fr/index.php/s/qtDwrijkNotbTiy).
+You can find the logs zipped file in [Partage](https://partage.imt.fr/index.php/s/49GmA82ACT8eH5e?path=%2Fdata_and_checkpoints).
 To extract it use the following command:
 
 ```sh
