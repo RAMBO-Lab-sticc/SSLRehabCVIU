@@ -207,17 +207,22 @@ This script will initiate the training and finetuning processes as configured in
 
 
 ## Results
-The results of our experiments are shown in Weights & Biases (W&B).
+
+The results of our experiments are illustrated below.
 
 ### Pretraining
-- [Pretraining Stage 0](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrain_ntu/runs/gqw2ait3?nw=nwuserikramkourbane)
-- [Pretraining Stage 1](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrainV2_ntu/runs/nekhsrf0?nw=nwuserikramkourbane)
-- [Pretraining Stage 2](https://wandb.ai/ikram-kourbane-imt-atlantique/pretrainV2_ntu/runs/7y75b5uz?nw=nwuserikramkourbane)
 
-### Finetuning
-- [Finetuning Stage 0](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/uw4i3joo?nw=nwuserikramkourbane)
-- [Finetuning Stage 1](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/rj9j5ymg?nw=nwuserikramkourbane)
-- [Finetuning Stage 2](https://wandb.ai/ikram-kourbane-imt-atlantique/finetuneV2_kimore/runs/yszvwp4h?nw=nwuserikramkourbane)
+**Stage 0**
+
+![Pretraining Stage 0](figures/pretrain0.png)
+
+**Stages 1 and 2**
+
+![Pretraining Stages 1 and 2](figures/pretrain12.png)
+
+### Finetuning (test metrics)
+
+![Test metrics](figures/test.png)
 
 #### Evaluating the model on KIMORE
 
